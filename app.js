@@ -245,15 +245,18 @@ function render() {
 }
 
 function fillEmptySlots() {
-  DAYS.forEach((day) => {
-    SHIFTS.forEach((shift) => {
+  DAYS.forEach((day, dayIndex) => {
+    SHIFTS.forEach((shift, shiftIndex) => {
       if (assigned(day.key, shift.key).length) return;
       const options = state.staff
         .filter((person) => canWork(person.name, day.key))
         .sort((a, b) => shiftsFor(a.name) - shiftsFor(b.name));
       if (!options.length) return;
+      // Rotate the pick by day and shift so the same person does not end up on
+      // the same shift every day, and the night shifts get shared around.
+      const pick = options[(dayIndex + shiftIndex) % options.length];
       const key = slotKey(day.key, shift.key);
-      state.slots[key] = [options[0].name];
+      state.slots[key] = [pick.name];
     });
   });
   save();
