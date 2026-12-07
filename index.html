@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward — Weekly Shift Roster</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="mark">W</span>
+      <div>
+        <h1>Ward</h1>
+        <p class="sub">A week of shifts that never double-books anyone.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="autofill" class="ghost" type="button">Fill empty slots</button>
+      <button id="export" class="ghost" type="button">Export CSV</button>
+      <button id="clear" class="ghost" type="button">Clear week</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. Your team</h2>
+    <form id="staff-form" class="inline">
+      <input id="staff-name" type="text" placeholder="Name" maxlength="24" autocomplete="off">
+      <label class="inline-field">
+        <span>Shifts a week</span>
+        <input id="staff-max" type="number" min="1" max="7" value="5">
+      </label>
+      <button class="primary" type="submit">Add to team</button>
+    </form>
+    <div id="team" class="team"></div>
+    <p id="team-empty" class="hint">Add your team, then fill the week by hand or let it fill the empty slots.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. The week</h2>
+    <div class="board-scroll">
+      <table id="board" class="board">
+        <thead><tr id="board-head"><th class="corner">Shift</th></tr></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="hint">One shift per person per day, and never more than their weekly limit. The list only offers people who can take that slot.</p>
+  </section>
+
+  <section id="totals-card" class="card" hidden>
+    <h2>3. Load</h2>
+    <ul id="totals" class="totals"></ul>
+  </section>
+</main>
+
+<footer class="wrap"><p>Everything stays in this browser. Nothing is uploaded.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
